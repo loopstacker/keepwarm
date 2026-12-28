@@ -139,13 +139,13 @@ test('a thread is taken off the list when you have not used it for the chosen nu
   assert.match(keepwarm('log').stdout, /removed "Demo thread": no activity from you for 0.25 h/);
 });
 
-test('when T3 is closed, its server is started for the ping and stopped after it', () => {
+test('when T3 is closed, its server is started for the ping and stopped after it', async () => {
   writeTranscript({ idleMinutes: 52 });
   watch();
   assert.match(keepwarm('ping', '1').stdout, /cache HIT, read 200k tokens/);
   assert.equal(readState().server, null);
   const { pid } = JSON.parse(fs.readFileSync(path.join(folder, 't3/userdata/server-runtime.json'), 'utf8'));
-  assert.throws(() => process.kill(pid, 0), 'the T3 server is still running');
+  await waitUntil(() => !isRunning(pid));
 });
 
 test('a T3 server that keepwarm did not start is never stopped', async () => {
@@ -214,6 +214,15 @@ function writeState(state) {
 function watch(changes = {}, state = {}) {
   const thread = { threadId: THREAD, title: 'Demo thread', hours: 6, pings: 0, lastRealAt: Date.now(), ...changes };
   writeState({ ...state, threads: [thread] });
+}
+
+function isRunning(pid) {
+  try {
+    process.kill(pid, 0);
+    return true;
+  } catch {
+    return false;
+  }
 }
 
 function stopDaemon() {
