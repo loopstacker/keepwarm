@@ -25,7 +25,7 @@ You need T3 Code with Claude Code 2.1.242 or newer, and Node.js 22.13 or newer. 
 1. Install keepwarm:
 
    ```
-   npm install -g github:loopstacker/keepwarm
+   npm install -g --allow-git=all github:loopstacker/keepwarm
    ```
 
 2. In T3 Code, go to Settings > Providers and add a Claude provider with these environment variables for API keys.
