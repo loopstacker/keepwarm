@@ -1,0 +1,20 @@
+{
+  "name": "keepwarm",
+  "version": "1.0.0",
+  "description": "Keeps the one-hour Claude prompt cache of your T3 Code threads warm",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "bin": {
+    "keepwarm": "keepwarm.mjs"
+  },
+  "files": [
+    "keepwarm.mjs"
+  ],
+  "scripts": {
+    "test": "node --test test/keepwarm.test.mjs"
+  },
+  "engines": {
+    "node": ">=22.13"
+  }
+}
